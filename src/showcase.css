@@ -174,8 +174,6 @@
 .footer-socials a { color: #d3d1c9; }
 .footer-socials a:is(:hover, :focus-visible) { color: var(--orange); }
 .footer-meta { color: #aaa89f; }
-.footer-logo { aspect-ratio: auto; opacity: .7; }
-.footer-logo img { position: static; width: 100%; height: auto; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-iteration-count: 1 !important; }
 }

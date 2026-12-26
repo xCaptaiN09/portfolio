@@ -1,4 +1,5 @@
 import { IstClock } from './IstClock'
+import { LiquidGlassLogo } from './liquid-glass-logo'
 
 export function SiteFooter() {
   return (
@@ -19,7 +20,15 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-logo">
-          <img src={`${import.meta.env.BASE_URL}footer-mark.webp`} loading="lazy" alt="xCaptaiN09" />
+          <LiquidGlassLogo
+            logo={`${import.meta.env.BASE_URL}footer-mark.webp`}
+            ending="logo"
+            background="transparent"
+            logoRelief={0}
+            loop
+            loopDelay={2.4}
+            aria-label="xCaptaiN09"
+          />
         </div>
       </div>
 

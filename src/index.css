@@ -3386,21 +3386,6 @@ html {
   gap: clamp(32px, 6vw, 96px);
 }
 
-.footer-logo {
-  opacity: .3;
-  transition: opacity .3s ease;
-}
-
-.footer-logo:hover {
-  opacity: 1;
-}
-
-.footer-logo img {
-  display: block;
-  width: clamp(120px, 13vw, 210px);
-  height: auto;
-}
-
 @media (max-width: 900px) {
   .footer-right {
     flex-direction: column;
@@ -3409,56 +3394,13 @@ html {
   }
 }
 
-.footer-logo img {
-  width: clamp(160px, 15vw, 250px);
-}
-
-.footer-logo {
-  width: clamp(100px, 9vw, 150px);
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  opacity: .3;
-  transition: opacity .3s ease;
-}
-
-.footer-logo img {
-  width: 240%;
-  max-width: none;
-}
-
-.footer-logo {
-  width: auto;
-  aspect-ratio: auto;
-  overflow: visible;
-}
-
-.footer-logo img {
-  width: clamp(140px, 13vw, 220px);
-  max-width: clamp(140px, 13vw, 220px);
-}
-
 .footer-logo {
   position: relative;
-  overflow: hidden;
   display: block;
-  width: clamp(110px, 10vw, 170px);
-  aspect-ratio: auto;
-}
-
-.footer-logo img {
-  position: absolute;
-  max-width: none;
-  width: auto;
 }
 
 .footer-right {
   padding-right: clamp(28px, 4.5vw, 80px);
-}
-
-.footer-logo {
-  width: clamp(96px, 8.5vw, 140px);
 }
 
 .footer-right {
@@ -3641,4 +3583,29 @@ body[data-cursor-box="invert"] .scroll-cursor__box {
     justify-content: space-between;
     align-items: center;
   }
+}
+
+/* Footer mark: Liquid Glass Logo frame. The wrapper is the exact slot the old
+   <img> occupied (same width clamp, native 340/324 ratio), so the settled logo
+   lands where the static mark used to sit. The canvas is oversized and centered
+   on that slot: the renderer fits the plate at min(w/1.9, h/1.5) of logoSize
+   256 and draws the logo at logoScale 0.72 of the plate, so a square canvas of
+   side W * 1.9 / 0.72 = 2.6389 * W settles at exactly W. Transparent background
+   keeps the overscan invisible against the footer. */
+.footer-logo {
+  --footer-mark: clamp(96px, 8.5vw, 140px);
+  width: var(--footer-mark);
+  aspect-ratio: 340 / 324;
+  overflow: visible;
+}
+
+.footer-logo .liquid-glass-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--footer-mark) * 2.6389);
+  height: calc(var(--footer-mark) * 2.6389);
+  min-height: 0;
+  pointer-events: none;
 }

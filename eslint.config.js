@@ -19,4 +19,12 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Vendored ReactDrops files: kept verbatim as installed. The component file
+    // re-exports a helper alongside the component, which fast-refresh lint flags.
+    files: ['src/components/liquid-glass-logo*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])
