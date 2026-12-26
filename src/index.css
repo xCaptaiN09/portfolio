@@ -3426,6 +3426,46 @@ section:has(.client-orb) {
   height: 100%;
 }
 
+/* Liquid glass mark beside TOOLS OF THE STACK. The slot box mirrors
+   .client-orb (140/90, same top/right) so both marks share a center;
+   --skills-mark is the settled logo size, matched to the codex dot
+   field's visible extent (~104px desktop, ~68px mobile). Canvas overscan
+   matches the .footer-logo math: the renderer settles the logo at
+   side / (1.9 / 0.72), so a canvas of mark * 2.6389 lands the finished
+   mark at exactly --skills-mark, centered on the slot. */
+.skills {
+  position: relative;
+}
+
+/* Keep the heading glyphs above the glass plate while it animates: the
+   plate's overscan can reach past the slot on narrow screens. */
+.skills h2 {
+  position: relative;
+}
+
+.skills-logo {
+  --skills-slot: 140px;
+  --skills-mark: 104px;
+  position: absolute;
+  top: clamp(84px, 12vh, 120px);
+  right: clamp(18px, 5vw, 72px);
+  width: var(--skills-slot);
+  height: var(--skills-slot);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.skills-logo .liquid-glass-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--skills-mark) * 2.6389);
+  height: calc(var(--skills-mark) * 2.6389);
+  min-height: 0;
+  pointer-events: none;
+}
+
 /* Breathing space under CLIENT WORK heading */
 .client h2,
 .freelance h2 {
@@ -3440,6 +3480,12 @@ section:has(.client-orb) {
   .client-orb {
     width: 90px;
     height: 90px;
+    top: 84px;
+  }
+
+  .skills-logo {
+    --skills-slot: 90px;
+    --skills-mark: 68px;
     top: 84px;
   }
 }
